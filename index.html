@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CulDeChat · Every street deserves a cul-de-sac</title>
 <meta name="description" content="CulDeChat connects you with the people who live near you, without ever showing anyone where you live.">
+<meta name="theme-color" content="#FFFCF6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CulDeChat">
 <meta property="og:title" content="CulDeChat · Every street deserves a cul-de-sac">
@@ -21,62 +22,128 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<section class="hero">
-  <img src="icon.svg" alt="CulDeChat app icon">
-  <h1>CulDe<b>Chat</b></h1>
-  <p class="tag">Every street deserves a cul-de-sac.</p>
-  <span class="soon">Coming soon to Android and iPhone</span>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="icon.svg" alt=""><span>CulDe<b>Chat</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#story">A day on the street</a>
+      <a href="#tour">Tour</a>
+      <a href="promise.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a class="btn" href="/get">Get notified</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="ring r1" aria-hidden="true"></div>
+  <div class="ring r2" aria-hidden="true"></div>
+  <div class="ring r3" aria-hidden="true"></div>
+  <div class="ring r4" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="badge">Coming soon to iPhone and Android</p>
+      <h1 id="hero-title">Where circles overlap, <span>neighbors meet.</span></h1>
+      <p class="lead">Draw a circle around your home. Anyone whose circle touches yours can post, chat and help, and nobody ever sees where you live.</p>
+      <div class="ctas">
+        <a class="btn btn-pine" href="/get">Get notified</a>
+        <a class="btn btn-ghost" href="#tour"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#B4761A"/></svg>Watch the tour · 1:52</a>
+      </div>
+    </div>
+    <div class="hero-phones">
+      <picture><source srcset="brand/shots/alert.webp" type="image/webp"><img src="brand/shots/alert.jpg" alt="A neighbor's phone showing an urgent lost pet alert at the top of the feed" width="540" height="1155"></picture>
+      <picture><source srcset="brand/shots/sight.webp" type="image/webp"><img src="brand/shots/sight.jpg" alt="The lost pet post with a photo of the dog and one sighting" width="540" height="1155"></picture>
+    </div>
+  </div>
 </section>
 
-<section class="tour" aria-labelledby="tour-title">
-  <h2 id="tour-title">See how it works</h2>
-  <p class="tour-sub">A two-minute tour of CulDeChat.</p>
-  <div class="tour-frame">
-    <video id="tour-video" src="brand/video/culdechat-tour.mp4" poster="brand/video/culdechat-tour-poster.jpg"
-           preload="none" playsinline controls aria-label="CulDeChat two-minute tour video"></video>
-    <button class="tour-play" type="button" aria-label="Play the two-minute tour">
-      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-      <span>Watch the tour · 1:52</span>
-    </button>
+<section class="strip" aria-label="What makes CulDeChat different">
+  <div class="wrap">
+    <div class="pt"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E0A43A" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><path d="M4 4l16 16"/></svg><div><h2>No addresses, ever</h2><p>Neighbors see your name, never your home.</p></div></div>
+    <div class="pt"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E0A43A" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 15l2 2 4-4"/></svg><div><h2>Verified homes only</h2><p>Everyone in your circle really lives nearby.</p></div></div>
+    <div class="pt"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E0A43A" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M8 12l3 3 9-9"/></svg><div><h2>Kind by design</h2><p>No "suspicious person" posts. Just neighbors helping neighbors.</p></div></div>
   </div>
 </section>
 
-<section class="features">
-  <div class="feature">
-    <h2>Draw your circle</h2>
-    <p>Set a circle around your home. When your circle overlaps a neighbor's, you can see each other's posts and chat.</p>
-  </div>
-  <div class="feature">
-    <h2>Your home stays private</h2>
-    <p>Nobody ever sees where you live. CulDeChat only uses a rounded location to find overlapping circles.</p>
-  </div>
-  <div class="feature">
-    <h2>Real neighbors</h2>
-    <p>Every home is verified, so the people in your circle actually live nearby. Badges show who's been helpful.</p>
-  </div>
-  <div class="feature">
-    <h2>What matters reaches you</h2>
-    <p>Lost pets, outages, and safety alerts from your circle notify you right away. Everything else waits for you.</p>
+<section class="steps wrap" id="how" aria-labelledby="how-title">
+  <h2 id="how-title" class="reveal">Up and running in three steps</h2>
+  <div class="step-grid">
+    <div class="step reveal"><p class="n">1</p><h3>Verify your home</h3><p>Use the code mailed to your house. Your address stays private.</p></div>
+    <div class="step reveal"><p class="n">2</p><h3>Draw your circle</h3><p>Make it as big as your block, or bigger.</p></div>
+    <div class="step reveal"><p class="n">3</p><h3>Meet your neighbors</h3><p>Where circles overlap, you can post, chat and help.</p></div>
   </div>
 </section>
 
-<p class="links"><a href="promise.html">Our privacy promise</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="guidelines.html">Community Guidelines</a> · <a href="delete-account.html">Delete account</a> · <a href="terms.html#copyright">Copyright</a> · <a href="child-safety.html">Child safety</a></p>
+<section class="story" id="story" aria-labelledby="story-title">
+  <h2 id="story-title" class="reveal">A day on your street</h2>
+  <p class="reveal">What CulDeChat looks like when it's working.</p>
+  <div class="line">
+    <div class="moment reveal"><p class="t" style="background:#E0A43A">8 AM</p><h3>"Can you grab my package?"</h3><p>Jamie's heading to work. Sam taps "I'll grab it" before Jamie reaches the car.</p></div>
+    <div class="moment reveal"><p class="t" style="background:#C8754A;color:#FFFCF6">2 PM</p><h3>Biscuit slips out the gate</h3><p>One urgent post and every phone in the circle buzzes. Ten minutes later, a sighting lands on the post.</p></div>
+    <div class="moment reveal"><p class="t" style="background:#2F4A3B;color:#FFFCF6">5 PM</p><h3>Power's out on the block</h3><p>Two homes report it and the block lights up on the map. No group text needed.</p></div>
+    <div class="moment reveal"><p class="t" style="background:#9DBCCB">7 PM</p><h3>Holiday lights walk this Saturday</h3><p>Around Town shows what's happening nearby. Tap Interested and get a reminder.</p></div>
+  </div>
+</section>
 
-<footer>
-  <p>© 2026 Direct Innovations LLC · <a href="mailto:support@culdechat.app">support@culdechat.app</a></p>
+<section class="wrap" aria-labelledby="town-title">
+  <div class="feature reveal">
+    <picture><source srcset="brand/shots/town.webp" type="image/webp"><img src="brand/shots/town.jpg" alt="Around Town list with upcoming events, a town alert and a found item" width="540" height="1155" loading="lazy"></picture>
+    <div><p class="kicker">Around Town</p><h2 id="town-title">See what's happening nearby.</h2><p>Holiday walks, road work and lost-and-found within 5, 10 or 20 miles, each one checked by a moderator.</p></div>
+  </div>
+</section>
+
+<section class="tour wrap" id="tour" aria-labelledby="tour-title">
+  <h2 id="tour-title" class="reveal">See it in two minutes</h2>
+  <div class="tour-frame reveal">
+    <video id="tour-video" src="brand/video/culdechat-tour.mp4" poster="brand/video/culdechat-tour-poster.jpg" preload="none" playsinline aria-label="CulDeChat two-minute tour video"></video>
+    <button class="btn btn-gold tour-play" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch the tour · 1:52</button>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 id="cta-title">Bring CulDeChat to your street</h2>
+    <p>We're opening one neighborhood at a time. Leave your email and we'll let you know when it's ready.</p>
+    <a class="btn btn-pine" href="/get">Get notified</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap cols">
+    <div><p class="logo">CulDe<b>Chat</b></p><p style="margin:0">Your neighbors. Not your address.</p></div>
+    <div><h2>Product</h2><a href="#tour">Tour</a><a href="#how">How it works</a><a href="support.html">Support</a></div>
+    <div><h2>Trust</h2><a href="promise.html">Our privacy promise</a><a href="guidelines.html">Community guidelines</a><a href="child-safety.html">Child safety</a></div>
+    <div><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="terms.html#copyright">Copyright</a><a href="delete-account.html">Delete account</a></div>
+  </div>
+  <p class="copy">© 2026 Direct Innovations LLC · <a href="mailto:support@culdechat.app">support@culdechat.app</a></p>
 </footer>
+
 <script>
 (function () {
-  var v = document.getElementById('tour-video');
-  var b = document.querySelector('.tour-play');
-  if (!v || !b) return;
-  v.controls = false;
-  b.addEventListener('click', function () { v.controls = true; b.hidden = true; v.play(); });
-  v.addEventListener('ended', function () { v.controls = false; b.hidden = false; v.load(); });
+  var top = document.getElementById('top');
+  function onScroll() { top.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+  var v = document.getElementById('tour-video'), b = document.querySelector('.tour-play');
+  if (v && b) {
+    b.addEventListener('click', function () { v.controls = true; b.hidden = true; v.play(); });
+    v.addEventListener('ended', function () { v.controls = false; b.hidden = false; v.load(); });
+  }
 })();
 </script>
 </body>
