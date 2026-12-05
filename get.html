@@ -25,40 +25,44 @@
 <link rel="stylesheet" href="/style.css?v=20261204">
 <link rel="stylesheet" href="/chrome.css?v=20261204">
 <style>
-  .get { max-width: 460px; margin: 0 auto; padding: 32px 20px 24px; text-align: center; }
-  .get .kicker { margin: 0; font-size: .85rem; font-weight: 800; letter-spacing: .08em; color: var(--clay); }
-  .get .date { margin: 4px 0 0; font-size: 1.9rem; font-weight: 800; line-height: 1.2; }
-  .get .lead { margin: 14px 0 0; }
-  .stores { display: flex; flex-direction: column; gap: 10px; margin: 24px auto 0; max-width: 280px; }
-  .store {
-    display: flex; align-items: center; justify-content: center; height: 52px;
-    border-radius: 14px; font-weight: 800; text-decoration: none;
-    background: var(--pine); color: var(--wheat);
-  }
-  .store:hover { color: #fff; }
-  .store.off { background: var(--line); color: var(--muted); pointer-events: none; }
-  .get .small { margin: 22px 0 0; font-size: .95rem; color: var(--muted); }
-  .notify { margin: 22px 0 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); text-align: left; }
-  .notify h2 { margin: 0 0 2px; font-size: 1.1rem; }
-  .notify p { margin: 0 0 12px; font-size: .95rem; color: var(--muted); }
-  .notify input[type=email] {
-    display: block; width: 100%; height: 50px; padding: 0 14px; font: inherit;
-    border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--bark);
-  }
-  .notify input[type=email]:focus { outline: none; border-color: var(--pine); }
-  .notify button {
-    display: block; width: 100%; height: 50px; margin-top: 10px; border: 0; border-radius: 12px;
-    background: var(--pine); color: var(--wheat); font: inherit; font-weight: 800; cursor: pointer;
-  }
-  .notify button[disabled] { opacity: .6; cursor: default; }
-  .notify .fine { margin: 10px 0 0; font-size: .82rem; }
-  .notify .err { margin: 10px 0 0; color: var(--clay); font-weight: 700; font-size: .9rem; }
+  .get { max-width: 1080px; margin: -28px auto 72px; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; position: relative; }
+  .get-card { flex: 1 1 440px; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 36px 36px 30px; box-shadow: 0 20px 48px rgba(47,42,32,.09); }
+  .get .kicker { margin: 0; display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--wheat); font-size: 13px; font-weight: 900; letter-spacing: .08em; color: #5C4310; }
+  .get .date { margin: 14px 0 0; font-size: clamp(30px, 3.4vw, 40px); font-weight: 900; line-height: 1.08; letter-spacing: -1px; }
+  .get .lead { margin: 12px 0 0; font-size: 18px; color: var(--muted); }
+  .notify { margin: 26px 0 0; padding: 22px; border-radius: 20px; background: var(--paper); text-align: left; }
+  .notify h2 { margin: 0 0 4px; font-size: 20px; font-weight: 900; }
+  .notify p { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
+  .notify .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .notify input[type=email] { flex: 1 1 220px; min-width: 0; height: 54px; padding: 0 20px; font: 600 17px "Nunito", system-ui, sans-serif; border: 2px solid var(--line); border-radius: 999px; background: #fff; color: var(--bark); }
+  .notify input[type=email]:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 4px rgba(47,74,59,.12); }
+  .notify button { flex: 0 0 auto; height: 54px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--pine); color: var(--card); font: 900 17px "Nunito", system-ui, sans-serif; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .notify button:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(47,74,59,.25); }
+  .notify button[disabled] { opacity: .6; cursor: default; transform: none; box-shadow: none; }
+  .notify .fine { margin: 12px 0 0; font-size: 13px; }
+  .notify .err { margin: 10px 0 0; color: var(--clay); font-weight: 800; font-size: 14px; }
   .notify .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .notify.done { text-align: center; background: color-mix(in srgb, var(--pine) 10%, var(--card)); }
-  .notify .check {
-    width: 46px; height: 46px; margin: 0 auto 8px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--pine); color: var(--wheat); font-size: 1.4rem; font-weight: 800;
+  .notify.done { text-align: center; background: color-mix(in srgb, var(--pine) 10%, #fff); }
+  .notify .check { width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--pine); color: var(--card); font-size: 24px; font-weight: 900; }
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+  .store { flex: 1 1 180px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; border-radius: 999px; font-weight: 900; font-size: 17px; text-decoration: none; background: var(--bark); color: var(--card); transition: transform .15s ease; }
+  .store:hover { color: var(--card); transform: translateY(-1px); }
+  .store svg { flex: 0 0 auto; }
+  .store.off { background: transparent; border: 2px dashed var(--line); color: var(--muted); pointer-events: none; }
+  .get .small { margin: 20px 0 0; font-size: 15px; color: var(--muted); }
+  .get-side { flex: 1 1 360px; min-width: 0; display: flex; gap: 28px; align-items: center; padding-top: 52px; }
+  .get-side img { flex: 0 0 auto; width: 200px; height: auto; border-radius: 28px; border: 7px solid var(--bark); box-shadow: 0 24px 48px rgba(47,42,32,.2); transform: rotate(-3deg); }
+  .get-side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .get-side li { display: flex; gap: 12px; align-items: flex-start; margin: 0; }
+  .get-side li svg { flex: 0 0 auto; margin-top: 2px; }
+  .get-side strong { display: block; font-size: 17px; font-weight: 900; }
+  .get-side span { font-size: 15px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .get { margin-top: -16px; gap: 28px; }
+    .get-card { padding: 26px 20px 22px; border-radius: 22px; }
+    .get-side { padding-top: 0; }
+    .get-side picture { display: none; }
+    .get-side { padding: 0 4px; }
   }
 </style>
 </head>
@@ -72,23 +76,35 @@
 <div class="band center"><div class="ring r1" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div><div class="ring r3" aria-hidden="true"></div><div class="in"><h1>Get CulDeChat</h1><p>Every street deserves a cul-de-sac.</p></div></div>
 
 <main class="get">
-  <p class="kicker" id="kicker">FREE BETA OPENS</p>
-  <p class="date" id="date">Sunday, December 13</p>
-  <p class="lead" id="lead">Thanks for scanning! The app isn't in the stores yet.</p>
-  <form class="notify" id="notify" novalidate>
-    <h2>Tell me when it's live</h2>
-    <p>We'll send one email on December 13 with the link for your phone.</p>
-    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-label="Your email" required maxlength="254">
-    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-    <button type="submit" id="send">Email me on the 13th</button>
-    <p class="err" id="err" hidden></p>
-    <p class="fine">One email, then we delete your address. No marketing, never shared. <a href="/privacy.html">Privacy</a></p>
-  </form>
-  <div class="stores">
-    <a class="store off" id="ios" href="#">App Store · Dec 13</a>
-    <a class="store off" id="android" href="#">Google Play · Dec 13</a>
+  <div class="get-card">
+    <p class="kicker" id="kicker">FREE BETA OPENS</p>
+    <p class="date" id="date">Sunday, December 13</p>
+    <p class="lead" id="lead">Thanks for scanning! The app isn't in the stores yet.</p>
+    <form class="notify" id="notify" novalidate>
+      <h2>Tell me when it's live</h2>
+      <p>We'll send one email on December 13 with the link for your phone.</p>
+      <div class="row">
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-label="Your email" required maxlength="254">
+        <button type="submit" id="send">Email me on the 13th</button>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="err" id="err" hidden></p>
+      <p class="fine">One email, then we delete your address. No marketing, never shared. <a href="/privacy.html">Privacy</a></p>
+    </form>
+    <div class="stores">
+      <a class="store off" id="ios" href="#">App Store · Dec 13</a>
+      <a class="store off" id="android" href="#">Google Play · Dec 13</a>
+    </div>
+    <p class="small">Your address is never shown to anyone. <a href="/#how">How it works</a></p>
   </div>
-  <p class="small">Your address is never shown to anyone. <a href="/">How it works</a></p>
+  <div class="get-side">
+    <picture><source srcset="/brand/shots/alert.webp" type="image/webp"><img src="/brand/shots/alert.jpg" alt="CulDeChat showing a lost pet alert from a neighbor" width="540" height="1155"></picture>
+    <ul>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4761A" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><strong>No addresses, ever</strong><span>Neighbors see your name, never your home.</span></div></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4761A" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><strong>Verified homes only</strong><span>Everyone in your circle really lives nearby.</span></div></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4761A" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><strong>Free during the beta</strong><span>iPhone and Android.</span></div></li>
+    </ul>
+  </div>
 </main>
 
 <footer class="foot">
