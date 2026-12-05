@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/home.css?v=20261204">
+<link rel="stylesheet" href="/home.css?v=20261204b">
 </head>
 <body>
 <header class="top" id="top">
@@ -101,7 +101,7 @@
 <section class="tour wrap" id="tour" aria-labelledby="tour-title">
   <h2 id="tour-title" class="reveal">See it in two minutes</h2>
   <div class="tour-frame reveal">
-    <video id="tour-video" src="brand/video/culdechat-tour.mp4" poster="brand/video/culdechat-tour-poster.jpg" preload="none" playsinline aria-label="CulDeChat two-minute tour video"></video>
+    <video id="tour-video" src="brand/video/culdechat-tour.mp4" poster="brand/video/culdechat-tour-poster.jpg" preload="none" aria-label="CulDeChat two-minute tour video"></video>
     <button class="btn btn-gold tour-play" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch the tour · 1:52</button>
   </div>
 </section>
@@ -141,8 +141,19 @@
 
   var v = document.getElementById('tour-video'), b = document.querySelector('.tour-play');
   if (v && b) {
-    b.addEventListener('click', function () { v.controls = true; b.hidden = true; v.play(); });
-    v.addEventListener('ended', function () { v.controls = false; b.hidden = false; v.load(); });
+    // Phones open the tour in their own full-screen player (iPhone does this on its own
+    // without playsinline); computers play it right in the page with controls.
+    var phone = window.matchMedia('(pointer: coarse)').matches;
+    b.addEventListener('click', function () {
+      v.controls = true; b.hidden = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      if (phone && !v.webkitEnterFullscreen && v.requestFullscreen) v.requestFullscreen().catch(function () {});
+    });
+    function reset() { v.controls = false; b.hidden = false; }
+    v.addEventListener('ended', function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); reset(); v.load(); });
+    v.addEventListener('webkitendfullscreen', function () { v.pause(); reset(); });
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && phone) { v.pause(); reset(); } });
+    v.addEventListener('pause', function () { if (!phone && v.currentTime === 0) reset(); });
   }
 })();
 </script>

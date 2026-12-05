@@ -98,6 +98,7 @@ picture { display: contents; }
 .tour-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tour-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 12px 28px rgba(0,0,0,.25); white-space: nowrap; }
 .tour-play:hover { transform: translate(-50%, -50%) scale(1.04); }
+.tour-play[hidden] { display: none; }
 
 /* Call to action */
 .cta { background: var(--wheat); }
