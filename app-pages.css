@@ -1,0 +1,35 @@
+/* Shared look for the pages the app links to (lost pet poster, event invite, sign-in). Dec 4 2026. */
+.slim .wrap { padding-top: 12px; padding-bottom: 12px; }
+.slim .btn { padding: 10px 18px; font-size: 15px; background: var(--bark); color: var(--card); }
+.slim .btn:hover { color: var(--card); }
+.stage { position: relative; overflow: hidden; background: var(--paper); padding: 28px 16px 48px; min-height: 60vh; }
+.stage .ring { position: absolute; border-radius: 50%; pointer-events: none; }
+.stage .r1 { left: -140px; top: -120px; width: 360px; height: 360px; background: rgba(224,164,58,.18); border: 2px solid rgba(180,118,26,.3); }
+.stage .r2 { right: -120px; top: 120px; width: 320px; height: 320px; background: rgba(157,188,203,.2); border: 2px solid rgba(80,120,140,.25); }
+.stage .r3 { left: 30%; bottom: -200px; width: 380px; height: 380px; background: rgba(47,74,59,.1); border: 2px solid rgba(47,74,59,.2); }
+.sheet { position: relative; max-width: 520px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 28px 24px 24px; box-shadow: 0 20px 48px rgba(47,42,32,.1); }
+.sheet .title { font-weight: 900; letter-spacing: -.5px; }
+.sheet h1 { font-weight: 900; }
+.sheet .card, .sheet .app { background: var(--paper); border: 0; border-radius: 20px; }
+.sheet .card h2 { font-weight: 900; }
+.sheet input, .sheet select { height: 50px; border-radius: 999px; padding: 0 18px; border: 2px solid var(--line); background: #fff; font-weight: 600; }
+.sheet select { appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232F2A20' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 18px center; padding-right: 44px; }
+.sheet input:focus, .sheet select:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 4px rgba(47,74,59,.12); }
+.sheet .send, .sheet .big, .sheet .open { height: 54px; border-radius: 999px; background: var(--pine); color: var(--card); font-weight: 900; font-size: 17px; transition: transform .15s ease, box-shadow .15s ease; }
+.sheet .open { height: auto; padding: 16px; }
+.sheet .send:hover, .sheet .big:hover, .sheet .open:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(47,74,59,.25); color: var(--card); }
+.sheet .send[disabled] { transform: none; box-shadow: none; }
+.sheet .loc { height: 50px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-weight: 800; }
+.sheet .answers button { height: 50px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-weight: 900; }
+.sheet .answers button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: var(--card); }
+.sheet .photo { border-radius: 20px; }
+.sheet .found { border-radius: 20px; }
+.sheet .banner { border-radius: 20px; }
+.sheet .logo { border-radius: 16px; box-shadow: 0 8px 20px rgba(47,42,32,.15); }
+.sheet a { text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sheet .seen { color: var(--clay); font-weight: 800; }
+@media (max-width: 560px) {
+  .stage { padding: 16px 10px 32px; }
+  .sheet { padding: 22px 16px 18px; border-radius: 22px; }
+}
+.sheet p.app { background: none; border-radius: 0; padding: 0 6px; }

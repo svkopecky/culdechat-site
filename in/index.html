@@ -9,8 +9,10 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=20261204">
+<link rel="stylesheet" href="/chrome.css?v=20261204">
+<link rel="stylesheet" href="/app-pages.css?v=20261204">
 <style>
   .box { max-width: 440px; margin: 0 auto; padding: 40px 18px 24px; text-align: center; }
   .logo { display: block; width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 16px; }
@@ -24,14 +26,21 @@
   .hidden { display: none; }
 </style>
 </head>
-<body>
+<body class="site">
 <!-- One-tap sign-in (CulDeChat plan 2.3b, Nov 27, 2026). The sign-in email's
      button comes here with ?code=… from Supabase. On a phone this opens the
      app (culdechat://in?c=…), which finishes signing in. The code only works
      on the phone that asked for the email, so a forwarded email can't sign
      anyone else in. On a computer nothing is signed in: the page says to
      open the email on a phone. -->
-<main class="box">
+<header class="top slim">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="36" height="36"><span>CulDe<b>Chat</b></span></a>
+    <a class="btn" href="/get">Get the free app</a>
+  </div>
+</header>
+<div class="stage"><div class="ring r1" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div><div class="ring r3" aria-hidden="true"></div>
+<main class="box sheet">
   <img class="logo" src="/icon.svg" alt="CulDeChat">
 
   <section id="phone" class="hidden">
@@ -55,6 +64,7 @@
     <p class="small">Don't have the app yet? <a href="/get.html">Get CulDeChat</a></p>
   </section>
 </main>
+</div>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
