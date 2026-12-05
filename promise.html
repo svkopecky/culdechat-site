@@ -5,19 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our privacy promise · CulDeChat</title>
 <meta name="description" content="CulDeChat never shows where you live, never sells your data, and every neighbor is a verified home.">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/chrome.css">
 </head>
-<body>
+<body class="site">
 <header class="top">
-  <a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36"><span>CulDe<b>Chat</b></span></a>
-  <nav><a href="promise.html" aria-current="page">Promise</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="guidelines.html">Guidelines</a></nav>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="36" height="36"><span>CulDe<b>Chat</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/#tour">Tour</a><a href="/promise.html" aria-current="page">Privacy</a><a href="/support.html">Support</a><a class="btn" href="/get">Get notified</a></nav>
+  </div>
 </header>
+<div class="band"><div class="ring r1" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div><div class="ring r3" aria-hidden="true"></div><div class="in"><h1>Our privacy promise</h1></div></div>
 <main class="doc">
-<h1>Our privacy promise</h1>
 <p>CulDeChat is for talking with the people who live around you, without telling the world where you live. These are the rules we build by.</p>
 <ol>
 <li><strong>We never show where you live.</strong> Not your address, not your house on a map, not your exact location. Neighbors see your name and what you post, and that's it. Our servers work with your home rounded to an area about 500 feet across, so nobody can narrow it down to your house.</li>
@@ -39,9 +42,14 @@
 </ul>
 <p><em>Last updated November 22, 2026.</em></p>
 </main>
-<footer>
-  <p>© 2026 Direct Innovations LLC · <a href="mailto:support@culdechat.app">support@culdechat.app</a></p>
-  <p><a href="promise.html">Privacy promise</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="guidelines.html">Guidelines</a> · <a href="delete-account.html">Delete account</a> · <a href="terms.html#copyright">Copyright</a> · <a href="child-safety.html">Child safety</a></p>
+<footer class="foot">
+  <div class="wrap cols">
+    <div><p class="logo">CulDe<b>Chat</b></p><p>Your neighbors. Not your address.</p></div>
+    <div><h2>Product</h2><a href="/#tour">Tour</a><a href="/#how">How it works</a><a href="/support.html">Support</a></div>
+    <div><h2>Trust</h2><a href="/promise.html">Our privacy promise</a><a href="/guidelines.html">Community guidelines</a><a href="/child-safety.html">Child safety</a></div>
+    <div><h2>Legal</h2><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/terms.html#copyright">Copyright</a><a href="/delete-account.html">Delete account</a></div>
+  </div>
+  <p class="copy">© 2026 Direct Innovations LLC · <a href="mailto:support@culdechat.app">support@culdechat.app</a></p>
 </footer>
 </body>
 </html>

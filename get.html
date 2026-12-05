@@ -21,8 +21,9 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/chrome.css">
 <style>
   .get { max-width: 460px; margin: 0 auto; padding: 32px 20px 24px; text-align: center; }
   .get .kicker { margin: 0; font-size: .85rem; font-weight: 800; letter-spacing: .08em; color: var(--clay); }
@@ -61,12 +62,14 @@
   }
 </style>
 </head>
-<body>
-<section class="hero">
-  <img src="/icon.svg" alt="CulDeChat app icon">
-  <h1>CulDe<b>Chat</b></h1>
-  <p class="tag">Every street deserves a cul-de-sac.</p>
-</section>
+<body class="site">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="36" height="36"><span>CulDe<b>Chat</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/#tour">Tour</a><a href="/promise.html">Privacy</a><a href="/support.html">Support</a><a class="btn" href="/get">Get notified</a></nav>
+  </div>
+</header>
+<div class="band center"><div class="ring r1" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div><div class="ring r3" aria-hidden="true"></div><div class="in"><h1>Get CulDeChat</h1><p>Every street deserves a cul-de-sac.</p></div></div>
 
 <main class="get">
   <p class="kicker" id="kicker">FREE BETA OPENS</p>
@@ -88,9 +91,14 @@
   <p class="small">Your address is never shown to anyone. <a href="/">How it works</a></p>
 </main>
 
-<p class="links"><a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/guidelines.html">Community Guidelines</a> · <a href="/terms.html#copyright">Copyright</a></p>
-<footer>
-  <p>© 2026 Direct Innovations LLC · <a href="mailto:support@culdechat.app">support@culdechat.app</a></p>
+<footer class="foot">
+  <div class="wrap cols">
+    <div><p class="logo">CulDe<b>Chat</b></p><p>Your neighbors. Not your address.</p></div>
+    <div><h2>Product</h2><a href="/#tour">Tour</a><a href="/#how">How it works</a><a href="/support.html">Support</a></div>
+    <div><h2>Trust</h2><a href="/promise.html">Our privacy promise</a><a href="/guidelines.html">Community guidelines</a><a href="/child-safety.html">Child safety</a></div>
+    <div><h2>Legal</h2><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/terms.html#copyright">Copyright</a><a href="/delete-account.html">Delete account</a></div>
+  </div>
+  <p class="copy">© 2026 Direct Innovations LLC · <a href="mailto:support@culdechat.app">support@culdechat.app</a></p>
 </footer>
 
 <script>
