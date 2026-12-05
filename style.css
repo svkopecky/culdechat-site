@@ -89,9 +89,31 @@ footer p { margin: 4px 0; }
 .feature p { margin: 0; color: var(--muted); }
 .links { text-align: center; margin: 8px 0 24px; }
 
+.tour { max-width: 980px; margin: 40px auto 8px; padding: 0 20px; text-align: center; }
+.tour h2 { margin: 0; font-size: 1.8rem; font-weight: 800; }
+.tour-sub { margin: 4px 0 18px; color: var(--muted); }
+.tour-frame {
+  position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9;
+  background: var(--pine); box-shadow: 0 18px 40px rgba(47, 42, 32, .18);
+}
+.tour-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tour-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px 14px 18px;
+  border: 0; border-radius: 999px; background: var(--marigold); color: #2F2A20;
+  font: 800 1.05rem "Nunito", system-ui, sans-serif; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .25); transition: transform .15s ease, box-shadow .15s ease;
+}
+.tour-play:hover { transform: translate(-50%, -50%) scale(1.04); box-shadow: 0 14px 30px rgba(0, 0, 0, .3); }
+.tour-play:focus-visible { outline: 3px solid var(--wheat); outline-offset: 3px; }
+
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .doc { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 4px 18px 20px; }
   .doc h1 { font-size: 1.6rem; }
   .hero h1 { font-size: 2.1rem; }
+  .tour { margin-top: 28px; padding: 0 12px; }
+  .tour h2 { font-size: 1.45rem; }
+  .tour-frame { border-radius: 14px; }
+  .tour-play { padding: 10px 18px 10px 14px; font-size: .95rem; }
 }

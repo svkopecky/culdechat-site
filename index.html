@@ -32,6 +32,19 @@
   <span class="soon">Coming soon to Android and iPhone</span>
 </section>
 
+<section class="tour" aria-labelledby="tour-title">
+  <h2 id="tour-title">See how it works</h2>
+  <p class="tour-sub">A two-minute tour of CulDeChat.</p>
+  <div class="tour-frame">
+    <video id="tour-video" src="brand/video/culdechat-tour.mp4" poster="brand/video/culdechat-tour-poster.jpg"
+           preload="none" playsinline controls aria-label="CulDeChat two-minute tour video"></video>
+    <button class="tour-play" type="button" aria-label="Play the two-minute tour">
+      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      <span>Watch the tour · 1:52</span>
+    </button>
+  </div>
+</section>
+
 <section class="features">
   <div class="feature">
     <h2>Draw your circle</h2>
@@ -56,5 +69,15 @@
 <footer>
   <p>© 2026 Direct Innovations LLC · <a href="mailto:support@culdechat.app">support@culdechat.app</a></p>
 </footer>
+<script>
+(function () {
+  var v = document.getElementById('tour-video');
+  var b = document.querySelector('.tour-play');
+  if (!v || !b) return;
+  v.controls = false;
+  b.addEventListener('click', function () { v.controls = true; b.hidden = true; v.play(); });
+  v.addEventListener('ended', function () { v.controls = false; b.hidden = false; v.load(); });
+})();
+</script>
 </body>
 </html>
